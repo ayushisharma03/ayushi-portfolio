@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cybersecurity Professional Portfolio Design System
+All colors MUST be HSL for consistent theming.
+*/
+
+@layer base {
+  :root {
+    /* Core Background & Text */
+    --background: 220 27% 8%;
+    --foreground: 210 40% 98%;
+
+    /* Card System */
+    --card: 220 25% 12%;
+    --card-foreground: 210 40% 98%;
+    --card-hover: 220 25% 15%;
+
+    /* Popover */
+    --popover: 220 25% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary - Cyber Blue */
+    --primary: 210 90% 60%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 190 90% 60%;
+
+    /* Secondary - Deep Blue */
+    --secondary: 220 25% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted Colors */
+    --muted: 220 25% 15%;
+    --muted-foreground: 215 15% 70%;
+
+    /* Accent - Cyan */
+    --accent: 180 90% 55%;
+    --accent-foreground: 220 27% 8%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Interactive Elements */
+    --border: 220 25% 20%;
+    --input: 220 25% 15%;
+    --ring: 210 90% 60%;
+
+    /* Design System Extensions */
+    --gradient-hero: linear-gradient(135deg, hsl(220 27% 8%), hsl(210 90% 15%), hsl(190 90% 20%));
+    --gradient-card: linear-gradient(135deg, hsl(220 25% 12%), hsl(220 25% 15%));
+    --gradient-accent: linear-gradient(90deg, hsl(210 90% 60%), hsl(180 90% 55%));
+    --gradient-cyber: linear-gradient(45deg, hsl(210 90% 60%), hsl(280 90% 60%), hsl(180 90% 55%));
+    
+    /* Shadows */
+    --shadow-glow: 0 0 50px hsl(210 90% 60% / 0.3);
+    --shadow-card: 0 10px 30px hsl(220 27% 8% / 0.5);
+    --shadow-soft: 0 4px 20px hsl(220 27% 8% / 0.3);
+
+    /* Radius */
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light mode (optional fallback) */
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 220 27% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 27% 8%;
+    --primary: 210 90% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 220 27% 8%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 15% 40%;
+    --accent: 180 90% 45%;
+    --accent-foreground: 210 40% 98%;
+    --border: 214 31% 91%;
+    --input: 214 31% 91%;
+    --ring: 210 90% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+  }
+}
+
+@layer components {
+  /* Hero Animations */
+  .hero-glow {
+    @apply relative;
+  }
+
+  .hero-glow::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg blur-xl opacity-30;
+    background: var(--gradient-cyber);
+    z-index: -1;
+  }
+
+  /* Card Components */
+  .cyber-card {
+    @apply bg-card border border-border rounded-lg p-6 transition-all duration-300;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .cyber-card:hover {
+    @apply border-primary/50 transform translate-y-[-2px];
+    box-shadow: var(--shadow-glow), var(--shadow-card);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Button Variants */
+  .btn-cyber {
+    @apply relative px-6 py-3 font-medium rounded-lg transition-all duration-300;
+    background: var(--gradient-accent);
+    color: hsl(var(--background));
+  }
+
+  .btn-cyber:hover {
+    @apply transform translate-y-[-2px];
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-outline-cyber {
+    @apply px-6 py-3 font-medium rounded-lg border-2 border-accent text-accent bg-transparent transition-all duration-300 hover:bg-accent hover:text-background;
+  }
+
+  /* Skill Pills */
+  .skill-pill {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-300;
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .skill-pill:hover {
+    @apply border-primary/50;
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply relative px-4 py-2 font-medium transition-all duration-300 hover:text-primary;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Loading Animation */
+  .pulse-glow {
+    @apply animate-pulse;
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+}
